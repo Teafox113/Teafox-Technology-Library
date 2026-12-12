@@ -10,7 +10,7 @@
 
 新對話指令：
 
-> 請接手 Teafox Technology Library。先讀附件的 HANDOFF.md 和 AGENTS.md，再檢查 technology-index.json；若只有 AI_CONTEXT.md，先讀該檔。保留目前 37 組條目，依需求主動推薦技術並說明取捨。未查核的功能、授權與效能不要說成已確認。每完成實質步驟更新交接並保存。若仍未發布 GitHub，請使用本環境既有連線，依 PUBLISH.md 建立獨立公開技術庫，完成後驗證遠端提交。
+> 規劃專案時，請查閱 Teafox Technology Library 的 technology-index.json 和相關卡片，或讀取我提供的 AI_CONTEXT.md。依需求提出技術 ID、用途、限制、替代方案和來源，說明取捨，不必強制採用。指出尚未查核的功能、授權及效能。若無法存取，請明確告知。維護技術庫時，先查看 HANDOFF.md 與 AGENTS.md，每完成一個重要步驟就更新交接紀錄。
 
 ## 本機開發代理
 

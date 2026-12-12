@@ -3,7 +3,8 @@
 ## 1.1.1 — 2026-12-13
 
 - Restored actual 1.1.0 source and preserved all 37 entry IDs.
-- Prepared an independent Git repository and portable Git bundle. Remote publication remains pending.
+- Prepared an independent Git repository and portable Git bundle at the initial handoff.
+- Corrected the AUTO-02 description of the available Python CLI commands and refreshed the generated reading copies.
 - Added handoff, publication state, cross-vendor access and publishing guidance.
 - Fixed optimized-Python validation, complete generated-file comparison and preflighted per-file atomic writes.
 - Added seven integrity regression tests and CI execution.

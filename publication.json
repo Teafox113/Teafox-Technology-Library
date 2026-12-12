@@ -9,6 +9,6 @@
   "remote_url": null,
   "verified_source_commit": null,
   "remote_verified_at": null,
-  "reason": "Execution environment has no authenticated GitHub connection. Resume using the existing authorized connection in the user local environment.",
+  "reason": "Restored from the original Git bundle. Public push and verification are pending.",
   "upstream_review": "historical_notes_not_reaudited"
 }
