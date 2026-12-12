@@ -14,6 +14,12 @@ TEXT_FIELDS = (
     "id", "name", "summary", "notes", "category", "verification",
     "license_status", "path",
 )
+CATEGORIES = {
+    "UI": "介面與互動設計", "ENG": "工程與桌面應用", "GAME": "遊戲框架與引擎",
+    "RENDER": "圖形渲染", "ART": "美術與素材製作", "ANIM": "角色與動畫",
+    "FX": "特效與操作回饋", "AI": "模型與開發代理", "AUTO": "自動化與測試",
+    "OPS": "版本管理與發布", "SCENE": "視差與場景光照",
+}
 
 
 def safe_path(entry):
@@ -68,6 +74,11 @@ def validate_data(data):
             not isinstance(source, str) or not source.strip() for source in sources
         ):
             raise ValueError(f"Invalid sources array: {entry_id}")
+        if "source_titles" in entry:
+            titles = entry["source_titles"]
+            if (not isinstance(titles, list) or len(titles) != len(sources)
+                    or any(not isinstance(title, str) or not title.strip() for title in titles)):
+                raise ValueError(f"Expected one title per source: {entry_id}")
         safe_path(entry)
     return entries
 
@@ -90,12 +101,36 @@ def search(entries, query):
     return [entry for _, entry in sorted(scored, key=lambda pair: (-pair[0], pair[1]["id"]))]
 
 
-def card(entry):
+def card(entry, level=1):
+    heading = "#" * level
+    titles = entry.get("source_titles")
+    links = "\n".join(
+        f"- [{titles[i]}]({url})" if titles else f"- <{url}>"
+        for i, url in enumerate(entry["sources"])
+    ) or "尚待補充來源。"
     return (
-        f"# {entry['id']}｜{entry['name']}\n\n{entry['summary']}\n\n"
-        f"{entry['notes']}\n\n## 驗證與授權\n{entry['verification']}\n\n"
-        f"{entry['license_status']}\n"
+        f"{heading} {entry['id']}｜{entry['name']}\n\n{entry['summary']}\n\n"
+        f"{entry['notes']}\n\n{heading}# 查核範圍與授權\n\n"
+        f"{entry['verification']}\n\n{entry['license_status']}\n\n"
+        f"{heading}# 參考資料\n\n{links}\n"
     )
+
+
+def catalog(entries):
+    groups = {}
+    for entry in entries:
+        groups.setdefault(entry["category"], []).append(entry)
+    sections = [
+        "# 技術目錄",
+        f"共 {len(groups)} 類、{len(entries)} 組。點選技術名稱，查看適用情境、限制與來源。",
+    ]
+    for category, group in groups.items():
+        sections.append(f"## {CATEGORIES.get(category, category)}（{category}）")
+        sections.append("\n".join(
+            f"- [{item['id']} · {item['name']}]({item['path']})　{item['summary']}"
+            for item in group
+        ))
+    return "\n\n".join(sections) + "\n"
 
 
 def generated_outputs(data):
@@ -105,20 +140,20 @@ def generated_outputs(data):
         if ID_PATTERN.fullmatch(path.stem) and path.stem not in expected_ids:
             raise ValueError(f"Unindexed generated card: knowledge/{path.name}")
     outputs = {safe_path(entry): card(entry) for entry in entries}
-    outputs[ROOT / "CATALOG.md"] = "# 技術索引 / Catalog\n\n" + "\n".join(
-        f"- [{entry['id']} — {entry['name']}]({entry['path']})：{entry['summary']}"
-        for entry in entries
-    ) + "\n"
+    outputs[ROOT / "CATALOG.md"] = catalog(entries)
     agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8").strip()
     architecture = (ROOT / "architectures" / "README.md").read_text(encoding="utf-8").strip()
     outputs[ROOT / "AI_CONTEXT.md"] = (
         "# Teafox Technology Library — AI Context\n\n"
         f"- 版本：{data['version']}\n- 更新日期：{data['updated']}\n"
         f"- 技術條目：{len(entries)} 組\n"
-        "- 本檔由 technology-index.json、AGENTS.md 與 architectures/README.md 生成。\n"
-        "- 請修改來源檔後執行 sync；此檔不會自動跟隨遠端更新。\n\n"
-        f"{agents}\n\n{architecture}\n\n# 完整技術資料\n\n"
-        + "\n\n".join(card(entry) for entry in entries)
+        "- 本檔包含選型原則、架構範例與完整卡片。請依需求選讀，引用條目 ID 與來源。\n"
+        "- 本檔由 technology-index.json、AGENTS.md 與 architectures/README.md 生成。"
+        "離線副本需另行更新。\n\n"
+        + re.sub(r"^#(?=#* )", "##", agents, flags=re.MULTILINE)
+        + "\n\n" + re.sub(r"^#(?=#* )", "##", architecture, flags=re.MULTILINE)
+        + "\n\n## 技術卡片\n\n"
+        + "\n\n".join(card(entry, level=3).rstrip() for entry in entries) + "\n"
     )
     for path in outputs:
         if path.is_symlink() or path.resolve() != path:

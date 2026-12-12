@@ -1,14 +1,19 @@
 # RENDER-03｜Sprite Stacking
 
-水平切片偽 3D
+固定俯角下想旋轉像素物件，可用水平切片堆疊出立體感
 
-- 原理：物體拆成水平 RGBA 切片，共用 pivot、同步旋轉、按高度垂直偏移，自下向上渲染；可做爆炸分解、剖面與捲動互動。
-- 適用：固定俯角像素 RPG、賽車、小島、房屋、桌寵家具、建築剖面、隔音牆層次展示。
-- 實作：Canvas 2D 原型、PixiJS/Phaser/Godot 2D；素材可由 Blender、MagicaVoxel、Python/Pillow 生成。
-- 注意：不等於真正 3D，也不保證比 3D 快；留意透明像素 overdraw、切片斷層、深度排序、遮擋與手機效能。必要時快取、LOD、預渲染方向 Sprite Sheet 或改 Three.js/Godot 3D。
-- 來源：https://spritestack.io/ ｜ https://github.com/danielwh2/sprite-stacking （第三方 Skill，歷史列為候選；安裝前檢查來源、MIT 聲明與程式碼，尚未實測。）
+- 將物件沿高度切成一張張帶透明度的水平切片（RGBA），共用旋轉中心（pivot）。繪製時各層同步旋轉，依高度往上偏移，從底層畫到頂層。
+- 適合固定俯角的像素 RPG、賽車、小島與桌寵家具。讓層距隨捲動進度改變，也能展示建築剖面或隔音牆的分層結構。可用 SpriteStack 匯出切片，先在 Canvas 2D 試做，再評估 PixiJS、Phaser 或 Godot。
+- 旋轉時留意切片斷層與前後遮擋，並在手機上測試透明區域反覆繪製（overdraw）的成本。只有幾個朝向時，可用預先繪製的 Sprite Sheet（RENDER-02）。需要自由改變俯仰角時，建議比較真正的 3D 模型。
+- 第三方 `danielwh2/sprite-stacking` 是從多視圖製作切片的候選 Skill。若要採用，先檢查腳本、相依套件與輸出品質。
 
-## 驗證與授權
-歷史研究紀錄；本次未重新查核上游，未本機實測。
+## 查核範圍與授權
 
-目前版本授權待查；程式、模型權重、素材與服務條款分別確認。
+2026-12-13　已核對 SpriteStack 的切片輸出與第三方 Skill 描述的分層、旋轉步驟。未執行該 Skill，也未量測裝置效能。
+
+分別確認原模型、切片工具、第三方技能及輸出圖的使用條件。
+
+## 參考資料
+
+- [SpriteStack 切片工具](https://spritestack.io/)
+- [danielwh2 的 sprite-stacking 技能](https://github.com/danielwh2/sprite-stacking)

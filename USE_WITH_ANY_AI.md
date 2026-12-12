@@ -1,43 +1,40 @@
-# 跨 AI 使用方式
+# 把技術庫交給 AI 使用
 
-## 通用原則
+依工具能讀取的資料，選一個入口即可。上傳檔案後，對話使用的是上傳當時的版本。
 
-檔案是持續維護的資料來源。模型不會因技術庫存在 GitHub 就自動讀取，也不會自動更新已上傳的副本。每個新環境至少提供一次檔案或可存取位置，再由專案指示要求主動查閱。
+| 工具能讀取什麼 | 建議提供的資料 |
+| --- | --- |
+| 一份附件 | [AI_CONTEXT.md](https://raw.githubusercontent.com/Teafox113/Teafox-Technology-Library/main/AI_CONTEXT.md) 含選型原則、六個範例和 37 張卡片 |
+| 公開網址 | [JSON 索引](https://raw.githubusercontent.com/Teafox113/Teafox-Technology-Library/main/technology-index.json) 或 [Markdown 單檔](https://raw.githubusercontent.com/Teafox113/Teafox-Technology-Library/main/AI_CONTEXT.md) |
+| 本機儲存庫 | [目錄](CATALOG.md) 與相關的 `knowledge/*.md` |
+| 少量文字 | 只貼兩三張候選卡片，保留 ID、來源與查核狀態 |
+| 文件檢索系統 | 按卡片匯入，保存版本、Git 提交、ID、來源與授權欄位 |
 
-## 對話型 AI
+## 可直接使用的提問
 
-上傳 AI_CONTEXT.md；它包含技術卡片、共用規則與架構。交接任務時再提供 HANDOFF.md 或整個封裝。上下文受限時，改提供目錄與相關卡片。
+> 我的專案是＿＿，目前用＿＿，需要支援＿＿。最重要的限制是＿＿。請先查閱 Teafox Technology Library，找出與問題最相關的卡片。比較維持現有做法與一個可行替代方案，說明適用條件、限制、成本和驗證方法。請附上卡片 ID 與原始來源，明確指出哪些說法還沒查證。若無法開啟技術庫，請直接告知。
 
-新對話指令：
+做桌寵時可先問「只需要眨眼和張嘴，採用 ANIM-02 會比 ANIM-01 多解決什麼問題？」如果答案提到實測效能，可要求提供使用的版本、裝置和測試條件。
 
-> 規劃專案時，請查閱 Teafox Technology Library 的 technology-index.json 和相關卡片，或讀取我提供的 AI_CONTEXT.md。依需求提出技術 ID、用途、限制、替代方案和來源，說明取捨，不必強制採用。指出尚未查核的功能、授權及效能。若無法存取，請明確告知。維護技術庫時，先查看 HANDOFF.md 與 AGENTS.md，每完成一個重要步驟就更新交接紀錄。
+## 本機專案
 
-## 本機開發代理
-
-將技術庫保存在固定可讀路徑，於各專案指令入口加入以下內容，將範例路徑改成實際位置：
+在支援專案指引的環境中，可把下列文字加入該專案的指引，將路徑換成本機實際位置。
 
 ```text
-共用技術庫：D:/Teafox-Technology-Library
-規劃新功能、架構與技術選型前，讀取該位置的 AGENTS.md 與 technology-index.json，或執行 techlib.py search。
-主動提出相關技術 ID、用途、替代方案、限制與來源；無法讀取時明確說明。
-保留現有架構，按需求決定是否導入；完成步驟後更新工作紀錄。
+規劃功能或選擇技術時，先查閱 <技術庫路徑>/technology-index.json 和相關卡片。
+依本專案的需求比較現有做法和可行替代方案，說明限制及取捨，不必強制導入。
 ```
 
-指令檔名稱與自動載入取決於宿主。AGENTS.md、CLAUDE.md、GEMINI.md 是入口，不能推定所有產品都會自動載入。
-
-## 工具查詢
+若有命令列工具，可從其他目錄使用腳本的完整路徑。
 
 ```sh
-python /實際路徑/Teafox-Technology-Library/techlib.py search "2.5D" --json
-python /實際路徑/Teafox-Technology-Library/techlib.py show SCENE-02 --json
+python "/path/to/Teafox-Technology-Library/techlib.py" search "視差" --json
+python "/path/to/Teafox-Technology-Library/techlib.py" compare ANIM-01 ANIM-02 --json
 ```
 
-CLI 相對於腳本自身定位資料，不依賴當前工作目錄。執行權限由宿主控制；把結果提供給模型即可，不要求任何廠牌的 API key。
+## 更新與重現
 
-## 本地模型與 RAG
-
-將 knowledge/ 卡片匯入支援文件檢索的前端，保留 ID、來源、版本與驗證狀態。查詢知識庫不等於模型重新訓練。MCP 和語意索引未實作，不能套用假想設定。
-
-## 公開網址
-
-遠端發布完成後才提供實際 README、原始 Markdown 或 JSON 連結。固定 commit 連結適合重現研究；main 連結適合最新資料。無瀏覽工具的 AI 仍需上傳或貼入文件。
+- 想要最新資料時，使用上方的 `main` 連結。若要重現某次選型，將網址中的 `main` 換成當時完整的 Git 提交碼。
+- 附件、已複製的卡片和外部檢索索引都需要另行更新。此庫沒有內建 MCP 伺服器或語意索引。
+- [AGENTS.md](AGENTS.md)、[CLAUDE.md](CLAUDE.md) 與 [GEMINI.md](GEMINI.md) 供支援相應格式的工具讀取。實際載入範圍由使用環境決定。
+- 只查詢技術時不需要 GitHub 寫入權限。需要接手維護時，再讀 [HANDOFF.md](HANDOFF.md)。

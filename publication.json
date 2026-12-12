@@ -4,11 +4,23 @@
   "prepared_on": "2026-12-13",
   "timezone": "Asia/Taipei",
   "branch": "main",
-  "status": "local_committed_not_pushed",
+  "status": "published_verified",
   "intended_repository": "Teafox113/Teafox-Technology-Library",
-  "remote_url": null,
-  "verified_source_commit": null,
-  "remote_verified_at": null,
-  "reason": "Restored from the original Git bundle. Public push and verification are pending.",
-  "upstream_review": "historical_notes_not_reaudited"
+  "repository": "Teafox113/Teafox-Technology-Library",
+  "remote_url": "https://github.com/Teafox113/Teafox-Technology-Library",
+  "visibility": "public",
+  "original_bundle_commit": "84d871470461efcbb94579fa857507bfd5c5475c",
+  "verified_source_commit": "6f5f491cbbcb08da1210a4d3bd565acb10b57f13",
+  "remote_verified_at": "2026-12-13T02:14:21+08:00",
+  "verification": {
+    "method": "Local HEAD, remote main and GitHub API matched. Anonymous raw GET returned HTTP 200 and byte-identical content.",
+    "sha256": {
+      "README.md": "204af70ed9780862d1085f83c572ddebb0e6e827fc4bc92e949bc0c546f77811",
+      "AI_CONTEXT.md": "b3e5b6bc3ff05a13f8c158a2e86d95d93a2278be3ea312291f36ed01bc5aba63",
+      "technology-index.json": "17bccd2ef10808287797ac886c1b1a976108414988e6c075d72fd5b5598c56d5"
+    },
+    "actions_run": "https://github.com/Teafox113/Teafox-Technology-Library/actions/runs/49008637435"
+  },
+  "reason": null,
+  "upstream_review": "selected_primary_documentation_checked_per_entry_no_full_license_or_runtime_audit"
 }

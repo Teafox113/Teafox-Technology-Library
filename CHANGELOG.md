@@ -1,14 +1,21 @@
-# Changelog
+# 版本紀錄
 
-## 1.1.1 — 2026-12-13
+## 1.1.1 · 2026-12-13
 
-- Restored actual 1.1.0 source and preserved all 37 entry IDs.
-- Prepared an independent Git repository and portable Git bundle at the initial handoff.
-- Corrected the AUTO-02 description of the available Python CLI commands and refreshed the generated reading copies.
-- Added handoff, publication state, cross-vendor access and publishing guidance.
-- Fixed optimized-Python validation, complete generated-file comparison and preflighted per-file atomic writes.
-- Added seven integrity regression tests and CI execution.
-- AI_CONTEXT now includes version, date, guidance and architectures.
-- Upstream functionality, licenses and benchmarks remain unverified historical notes.
-## 1.1.0 — 2026-12-13
-Public edition: reorganized 30 historical groups and added 7 groups for image decomposition, Gaussian splatting, parallax, relighting, shaders, DemoLab and visual QA. Removed personal project details and hardware-specific recommendations. Added portable AI context, JSON, CLI and validation. Upstream license and functionality not re-audited.
+### 公開版文案與來源校訂
+
+- 保留原有 37 個條目 ID 與路徑。首頁改以六個常見專案問題引導查詢，目錄依 11 類分組。
+- 逐條重寫適用情境與取捨，補入可重現的驗證步驟。為原先缺漏的 6 組條目補上參考來源，標示查閱文件與實機測試的差別。
+- 修正 AUTO-02 對命令列功能的舊說明，釐清程式、字型、模型和服務的授權範圍。
+- 從 `sources` 與可選的 `source_titles` 輸出參考連結。加入來源變動的回歸測試，現有 8 項測試。
+- 完成 GitHub 首次公開與匿名讀取驗證。詳見[驗證紀錄](verification/2026-12-13.md)。
+
+### 原始交接版
+
+- 從 1.1.0 恢復 37 組技術條目，建立獨立 Git 歷史與可攜式 bundle。
+- 加入交接、跨 AI 使用指南、發布流程與完整 AI_CONTEXT 單檔。
+- 修正 Python 最佳化模式略過檢查的問題。加入生成檔完整比對、寫入前驗證、逐檔原子替換、7 項回歸測試與持續整合。
+
+## 1.1.0 · 2026-12-13
+
+將 30 組歷史筆記整理為公開版，另收錄拆圖、3D Gaussian Splatting、視差、重新打光、著色器、DemoLab 與畫面測試。移除個別專案和特定硬體的私人設定，提供 JSON、Markdown、命令列查詢及資料驗證。

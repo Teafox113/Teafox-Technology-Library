@@ -1,61 +1,59 @@
-# 發布到 GitHub
+# 同步與發布
 
-給下一個已具備使用者 GitHub 連線的環境執行。預定獨立公開儲存庫：Teafox113/Teafox-Technology-Library。先核對登入帳號和目標，不把技術庫放進其他產品儲存庫。
+正式儲存庫為 [Teafox113/Teafox-Technology-Library](https://github.com/Teafox113/Teafox-Technology-Library)，預設分支為 `main`。已有本機副本時直接沿用。此處記錄維護流程，操作前請確認當次變更已獲授權。
 
-## 1. 取得 Git 工作副本
+## 取得工作副本
 
-已有 Git 工作副本時保留 .git。從 bundle 恢復時，在解壓後最外層執行：
+新電腦可直接從公開庫複製。
 
 ```sh
-git clone --branch main Teafox-Technology-Library-v1.1.1.bundle Teafox-Technology-Library-Git
-cd Teafox-Technology-Library-Git
+git clone https://github.com/Teafox113/Teafox-Technology-Library.git
+cd Teafox-Technology-Library
+```
+
+若只有 v1.1.1 原始備份，可在解壓後的最外層還原至**新資料夾**。
+
+```sh
+git clone --branch main Teafox-Technology-Library-v1.1.1.bundle Teafox-Technology-Library-Restored
+cd Teafox-Technology-Library-Restored
 git remote -v
 ```
 
-這個 origin 指向本地 bundle。只在確認它仍為該檔案路徑時執行 `git remote remove origin`；不要移除既有 GitHub remote。
-
-只有原始檔且沒有 Git 紀錄時，可在該目錄初始化，再逐項檢查和提交。本次 bundle 已保存紀錄，優先使用它。
-
-## 2. 驗證內容與連線
+只有在確認 `origin` 仍指向剛使用的本地 bundle 時，才將它改名為 `backup` 並加入正式遠端。初始備份只包含原始提交，請先同步最新內容。
 
 ```sh
-git status --short
-git log -1 --oneline
-python techlib.py validate
-python -m unittest discover -s tests -v
-gh auth status --hostname github.com
-gh api user --jq .login
-gh repo view Teafox113/Teafox-Technology-Library --json nameWithOwner,isPrivate,url
+git remote rename origin backup
+git remote add origin https://github.com/Teafox113/Teafox-Technology-Library.git
+git fetch origin
+git branch --set-upstream-to=origin/main main
 ```
 
-Git 安裝、remote 設定、GitHub 網頁登入與 GitHub CLI 認證是不同狀態。只有 remote URL 不代表有寫入權限。使用既有官方登入機制，不把密碼或 token 放進文件、remote URL 或對話。
-
-## 3A. 確認目的地不存在時建立
-
-帳號正確、目的地確實不存在、工作樹沒有待處理變更且尚無 origin 時：
+## 核對本機與遠端
 
 ```sh
-gh repo create Teafox113/Teafox-Technology-Library --public --source=. --remote=origin --push --description "Vendor-neutral technology knowledge base for people and AI agents."
+git status -sb
+git remote -v
+git log -3 --oneline
+git fetch origin
+git log --left-right --oneline HEAD...origin/main
 ```
 
-不要加 --add-readme、--license 或 --gitignore；本地已有檔案。若帳號或權限不符，停止遠端操作，保留成果並說明問題。
+確認工作副本屬於本庫，分支是 `main`，推送網址和擁有者正確。若本機只有落後且工作樹乾淨，可執行 `git merge --ff-only origin/main`。若雙方都有異動，先保留工作並審閱差異，再合併或開分支。避免重建儲存庫、強制推送或覆蓋他人工作。
 
-## 3B. 目的地已存在時接續
+## 推送已審閱的提交
 
-先比較內容與分支。若為使用者既有技術庫，取得最新提交後非破壞性合併或開分支。不要 force-push、重建、清空或覆蓋遠端。只有本地未設 remote 時，確認網址後再新增；已有 remote 時不要直接改掉。
-
-## 4. 核對發布結果
+依[維護指南](CONTRIBUTING.md) 完成同步、測試與內容審查。執行 `git diff --cached` 核對要提交的內容，完成提交後使用具寫入權限的 GitHub 帳號推送。憑證交由 Git Credential Manager 或已授權的工具管理。
 
 ```sh
+git push -u origin main
 git rev-parse HEAD
 git ls-remote origin refs/heads/main
-gh repo view Teafox113/Teafox-Technology-Library --json nameWithOwner,isPrivate,url
 ```
 
-本地與遠端 SHA 必須一致，確認 isPrivate 為 false，再公開讀取 README 和 AI_CONTEXT。
+比對最後兩行的提交碼。再從未登入的環境確認儲存庫公開，讀取 [README](https://raw.githubusercontent.com/Teafox113/Teafox-Technology-Library/main/README.md)、[AI_CONTEXT](https://raw.githubusercontent.com/Teafox113/Teafox-Technology-Library/main/AI_CONTEXT.md) 和 [JSON 索引](https://raw.githubusercontent.com/Teafox113/Teafox-Technology-Library/main/technology-index.json)，並比較本機和下載檔的 SHA-256。亦可將網址中的 `main` 換成完整提交碼，核對指定版本。查看 [GitHub Actions](https://github.com/Teafox113/Teafox-Technology-Library/actions) 的結果。
 
-完成後把 publication.json 改成 published_verified，填實際 repository 與驗證時間，記錄所驗證的來源 commit；README 和 HANDOFF 一併更新。狀態紀錄新增 commit 再正常推送，最後回報該次遠端 SHA。設定 remote 或按下發布不能當成成功。
+## 記錄驗證
 
-## 後續同步
+核對成功後，更新 [publication.json](publication.json) 的 `verified_source_commit`、時間、可見性、檔案雜湊和測試連結，將狀態設為 `published_verified`。一併更新 [HANDOFF.md](HANDOFF.md) 和相關說明。提交並推送紀錄，再次核對遠端分支。
 
-新電腦 clone 已驗證公開網址；既有電腦先檢查異動再 fetch/pull。新對話讀最新 HANDOFF 與 AI_CONTEXT；使用固定副本時，更新後需重新提供給 AI。
+`verified_source_commit` 指向已比對的內容版本。後續只更新發布紀錄的提交會有另一個 SHA，最新版本以 `git ls-remote` 的結果為準。

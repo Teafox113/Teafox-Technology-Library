@@ -1,13 +1,22 @@
 # GAME-03｜Three.js
 
-網頁 3D 渲染
+網頁需要旋轉、檢視或點選 3D 模型時，可用 Three.js
 
-- 定位：網頁 3D 圖形庫
-- 適用：星球、模型瀏覽、微縮場景、建築
-- 限制：物理、遊戲邏輯需另外整合
-- 來源：https://threejs.org/
+- 展示星球、建築或微縮場景時，可在 Scene 放入模型與燈光，搭配 GLTFLoader 載入 glTF 2.0 模型，用 OrbitControls 讓使用者繞著目標觀察。
+- 要點選零件，可用 Raycaster 找出游標射線與模型相交的位置。薄片模型從背面點選可能落空，測試時要涵蓋不同視角，並確認材質是否需要雙面判定。
+- 若要模擬堆疊、重力或碰撞，可另外整合 Rapier 等物理引擎。還需要關卡編輯與遊戲邏輯工具時，可比較 Godot（GAME-04）。
 
-## 驗證與授權
-歷史研究紀錄；本次未重新查核上游，未本機實測。
+## 查核範圍與授權
 
-目前版本授權待查；程式、模型權重、素材與服務條款分別確認。 歷史紀錄：核心 MIT（未重新核實）。
+2026-12-13　已核對 glTF 載入、攝影機控制、射線選取與 Rapier 整合方式。特定模型的擴充格式和載入成本仍需測試。
+
+Three.js 主儲存庫標示 MIT。另查解碼器、物理引擎、模型與環境貼圖的授權。
+
+## 參考資料
+
+- [Three.js 專案](https://threejs.org/)
+- [GLTFLoader 模型載入](https://threejs.org/docs/pages/GLTFLoader.html)
+- [OrbitControls 攝影機控制](https://threejs.org/docs/pages/OrbitControls.html)
+- [Raycaster 射線選取](https://threejs.org/docs/pages/Raycaster.html)
+- [RapierPhysics 整合範例](https://threejs.org/docs/pages/RapierPhysics.html)
+- [Three.js 原始碼與授權](https://github.com/mrdoob/three.js)

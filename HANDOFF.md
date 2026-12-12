@@ -1,70 +1,30 @@
-# Teafox 技術庫交接
+# Teafox 技術庫維護交接
 
-更新：2026-12-13（Asia/Taipei）｜版本：1.1.1｜分支：main
+**v1.1.1 · 2026-12-13（台北時間）**　[公開儲存庫](https://github.com/Teafox113/Teafox-Technology-Library) · [查閱目錄](CATALOG.md) · [AI 單檔](https://raw.githubusercontent.com/Teafox113/Teafox-Technology-Library/main/AI_CONTEXT.md) · [發布狀態](publication.json)
 
-## 先確認這三件事
+## 目前狀態
 
-1. **內容已建立**：37 組技術條目、JSON 索引、Markdown 卡片、完整 AI_CONTEXT、查詢 CLI 與驗證測試。
-2. **已從原始 Git bundle 還原**，起始提交為 `84d871470461efcbb94579fa857507bfd5c5475c`。所有 37 個條目 ID 均保留。
-3. **發布準備中**。目標是獨立公開儲存庫 `Teafox113/Teafox-Technology-Library`，尚待推送及匿名讀取驗證。
+- **已發布。** GitHub 預設分支為 `main`。37 個原始條目 ID 和路徑全部保留，涵蓋 11 類。可從 [JSON 索引](https://raw.githubusercontent.com/Teafox113/Teafox-Technology-Library/main/technology-index.json) 讀取個別條目。
+- **查核範圍。** 已逐條審校用途、限制和來源，並測試本庫的查詢與同步工具。第三方功能依各卡片記載的文件範圍查核。未逐項執行第三方程式、跑效能測試或完成商用授權審查。
+- **選型原則。** 使用繁體中文，保留可搜尋的英文術語。依實際需求比較現有方案和候選工具，附上 ID、來源與取捨。現有做法已足夠時，不必另加依賴。
 
-## 2026-12-13 接手紀錄
+## 2026-12-13 維護紀錄
 
-1. 已比對 MANIFEST、62 個來源檔及 bundle 的 SHA-256。另附的 AI_CONTEXT 與封裝完全相同，交接單檔另含打包識別資料。已在 Windows 還原 main，`git bundle verify` 和 `git fsck --full` 均通過，還原內容與原始清單相符。
-2. 已透過 Git Credential Manager 與 GitHub API 核對擁有者 Teafox113。首次查詢目標回傳 404，建立前會再核對。已移除只指向本機 bundle 的 origin。
-3. 已審閱 11 類、37 組條目、查詢程式、測試、工作流程及說明文件。原始資料通過一般與最佳化模式驗證。Windows 沙箱內 6 項測試通過，1 項因無法建立符號連結而跳過。
-4. 已修正 AUTO-02 的舊版 CLI 說明，從 JSON 同步卡片與 AI_CONTEXT。同步後再次驗證 37 組資料，並從儲存庫外實測 list、search、show、compare 的 JSON 輸出。
+1. **還原。** 核對 62 個來源檔與 Git bundle 的 SHA-256。另附的 AI_CONTEXT 與封裝相同，單獨的交接文件另有打包識別資料。從 bundle 還原[原始提交 84d8714](https://github.com/Teafox113/Teafox-Technology-Library/commit/84d871470461efcbb94579fa857507bfd5c5475c)，通過 Git 完整性檢查。
+2. **發布前檢查。** 審閱 37 張卡片、工具、測試及工作流程。修正 AUTO-02 的 CLI 說明。核對儲存庫擁有者及名稱後，建立獨立公開儲存庫，設定 GitHub 為 origin。
+3. **首次發布。** 確認[首批公開內容 6f5f491](https://github.com/Teafox113/Teafox-Technology-Library/commit/6f5f491cbbcb08da1210a4d3bd565acb10b57f13) 的本機提交與遠端一致。以未登入狀態下載 README、AI_CONTEXT 和 JSON，逐一比對 SHA-256。[首次 Linux CI](https://github.com/Teafox113/Teafox-Technology-Library/actions/runs/49008637435) 的 7 項測試全部通過。
+4. **本機接續。** 從公開庫複製獨立的 Windows 工作副本，檢查歷史和查詢結果。已將專案規劃時查閱本庫的偏好保存至維護者的本機指引。其他環境可參考[跨 AI 使用指南](USE_WITH_ANY_AI.md)。
+5. **文案審校。** 首頁改從使用情境導向卡片，補寫六個架構範例。逐條調整 37 組摘要、適用條件與驗證方式。補齊 RENDER-02、RENDER-04、RENDER-05、ART-01、ANIM-01、FX-02 的參考資料。
+6. **來源同步。** 由索引中的 `sources` 和 `source_titles` 產生具名連結，統一輸出到卡片與 AI 單檔。新增來源變更回歸測試。原始的 7 項測試保留，現共 8 項。
+7. **校訂版驗證。** 比對原始 37 組 ID、分類與路徑，核對 98 處庫內連結，以及 140 筆引用在卡片和 AI 單檔的對應關係。重複同步後檔案內容相同。Windows 上 7 項測試通過，符號連結測試因環境限制跳過。
 
-## 使用者的目的與持續偏好
+## 接手操作
 
-- 建立自己的公開、可維護技術收藏與選型庫。
-- 任何 AI 廠牌都能透過文件、JSON、CLI 或宿主檢索查閱。
-- 專案有適合的技術時，AI 主動指出用途及取捨；不強制導入。
-- 回覆及主要文件使用繁體中文，保留可搜尋的英文名稱。
-- 保存來源、授權待查事項、驗證狀態與進度，不只依賴舊對話或模型記憶。
-- 依當次任務的授權範圍維護儲存庫。交接紀錄不授予讀者帳號操作權。
+1. 先讀 [AGENTS.md](AGENTS.md) 和 [publication.json](publication.json)。在現有工作副本執行 `git status -sb`、`git remote -v` 與 `git log -3 --oneline`，確認分支與未提交異動。
+2. 依[維護指南](CONTRIBUTING.md) 更新來源，執行同步與測試，將重要結果寫進本檔。只查詢技術時無須改動儲存庫。
+3. 如需發布，依[發布流程](PUBLISH.md) 非破壞性同步並比對遠端。發布紀錄指向當時核對的內容提交，之後可另有紀錄提交。
 
-## 新 AI 的第一輪工作
+## 後續優先事項
 
-1. 找到本儲存庫或解壓交付檔，讀 AGENTS.md、本檔與 publication.json。
-2. 只有 bundle 時，用 `git clone --branch main <bundle 路徑> <新資料夾>` 還原，保留已有專案。
-3. 檢查 `git status --short`、`git branch --show-current`、`git log -1`、`git remote -v`，核對實際路徑和既有異動。
-4. 執行 `python techlib.py validate` 及 `python -m unittest discover -s tests -v`。
-5. 需要發布時，先依 PUBLISH.md 查核目標與既有分支，保留遠端歷史。
-6. 以遠端分支 SHA 與本地 HEAD 一致為發布驗證，更新 publication.json、README 和本檔，保存紀錄。
-7. 回報實際 GitHub 連結、commit，以及任何 AI 可讀取的 AI_CONTEXT.md 原始檔連結。
-
-## 檔案角色
-
-| 檔案 | 用途 |
-| --- | --- |
-| technology-index.json | 技術條目的唯一編輯來源 |
-| AGENTS.md | 選型及維護規則 |
-| architectures/README.md | 組合架構構想，尚非一鍵整合產品 |
-| knowledge/*.md、CATALOG.md、AI_CONTEXT.md | sync 生成的閱讀版本 |
-| techlib.py | list/search/show/compare/sync/validate |
-| tests/test_techlib.py | 資料與錯誤路徑回歸測試 |
-| USE_WITH_ANY_AI.md | 跨廠牌接入及通用指示 |
-| PUBLISH.md、publication.json | 發布流程與真實狀態 |
-| THIRD_PARTY_NOTICES.md | 第三方權利及歷史授權待查事項 |
-
-## 本次已處理
-
-- 從上一版 v1.1 實際檔案恢復內容，37 組 ID 不變。
-- 修正 assert 造成 `python -O` 可能略過驗證的問題。
-- 同步前完整檢查必要欄位、ID、分類、日期、路徑和重複資料。
-- 完整比對生成檔，偵測缺漏、陳舊內容與未編入索引的技術卡。
-- 加入 7 項回歸測試、換行設定、交接和跨 AI 使用說明。
-- AI_CONTEXT 現在包含版本、日期、規則、架構與全部卡片。
-
-## 尚未完成，不得宣稱已完成
-
-- GitHub 發布與公開可讀驗證。
-- 31 組附有來源網址。RENDER-02、RENDER-04、RENDER-05、ART-01、ANIM-01、FX-02 共 6 組仍待補原始參考資料。所有上游工具的版本、授權和功能仍須逐項查核。
-- 第三方模型、渲染器、動畫工具的本機執行與效能測試。
-- MCP server、網站、RAG 語意索引和自動監測服務。
-- 已附的 skills/technology-selection/SKILL.md 是既有原始檔，未在各 AI 環境安裝啟用。
-
-## 下一階段順序
-
-先完成發布與可讀連結，再分批驗證來源和授權。具體專案需要時才增加網站、MCP 或模型整合。不要重新生成整庫，也不要把待查的歷史說法改成已驗證事實。
+- 針對實際要採用的技術，固定上游版本、模型與硬體，記錄授權依據、重現步驟及效能。優先確認第三方素材、字型和模型的使用條件。
+- MCP 伺服器、語意索引、獨立網站與自動監測仍是候選功能。隨庫提供的技能檔供選用，安裝狀態取決於各個環境。

@@ -1,13 +1,20 @@
 # AUTO-02｜CLI / MCP / RAG
 
-工具與知識庫整合
+先以命令列查詢技術卡，再按跨工具共用與文件檢索需求擴充
 
-- CLI：將資料擷取或工作流程包成命令，輸出 JSON 等結構化結果；MCP：標準化 AI 工具介面；RAG：以文件索引與檢索提供知識，不等於模型重新訓練。
-- 適用：公開資料查詢、跨 AI 共用技術庫、研究文件及本地模型知識庫。資料來源需確認 API 授權、頻率限制、延遲與再散布條款，避免把網站可瀏覽等同免費即時商用資料。
-- 本庫的 techlib.py 已提供 list、search、show、compare、sync、validate。查詢可加 --json，search 依關鍵字排序。自動推薦、授權查詢、MCP server 與語意索引尚未實作。
-- 來源：https://modelcontextprotocol.io/
+- 在本機查技術庫，先用 techlib.py 的 list、search、show、compare，四個查詢命令都能加 --json。search 依關鍵字排序，compare 並列指定條目。維護時用 sync 重新產生 Markdown，用 validate 檢查資料與生成檔。
+- 多個 AI 應用程式需要呼叫同一套查詢時，可評估模型上下文協定（MCP），將查詢公開為工具，或將技術卡提供為可讀取的資源。只供單一腳本使用時，直接讀 JSON 較容易維護。
+- 問題需要跨文件整理證據時，可用檢索增強生成（RAG），先找出相關段落，再交給模型作答。用已知答案的問題檢查能否找到正確的條目、版本與原文。
+- 本庫尚未實作自動推薦、授權查詢、MCP 伺服器或語意索引。接入外部資料前，另查更新頻率、API 用量限制與資料使用條件。
 
-## 驗證與授權
-歷史研究紀錄；本次未重新查核上游，未本機實測。
+## 查核範圍與授權
 
-目前版本授權待查；程式、模型權重、素材與服務條款分別確認。
+2026-12-13　已對照本庫 techlib.py 的六個命令、查詢排序及輸出格式，並核對 MCP 與 RAG 的用途。未建置外部檢索服務。
+
+若建立外部索引，先核對來源文件的擷取、儲存與再散布條件，以及所用服務的條款。
+
+## 參考資料
+
+- [MCP 架構說明](https://modelcontextprotocol.io/docs/learn/architecture)
+- [RAG 原始論文](https://arxiv.org/abs/2005.11401)
+- [Microsoft 的檢索增強生成概述](https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview)

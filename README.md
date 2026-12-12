@@ -1,96 +1,53 @@
 # Teafox Technology Library
 
-**跨 AI 廠牌的技術選型與開發知識庫。** Vendor-neutral technical knowledge for people and AI agents.
+**技術選型筆記** · v1.1.1 · 2026-12-13 · 11 類、37 組技術 · 繁體中文
 
-版本 **1.1.1** · 更新 **2026-12-13** · **37 組技術條目** · 繁體中文為主、保留英文名稱。
+做一個會隨滑鼠移動的插畫場景，需要完整的 3D 引擎嗎？如果鏡頭只移動一小段，先把前景、主體和背景分開，測試三層視差。如果觀眾還要繞到物件背後，再評估建模和 3D 渲染的成本。
 
-本庫保存技術原理、工具來源、適用情境、限制及整合構想。收錄代表可評估，不代表必須使用、已安裝或已取得第三方商用授權。
+這個技術庫從這類問題出發。每張卡片說明適用情境、取捨、驗證方式與資料來源。你可以直接閱讀，也可以把卡片交給 AI，比較新方案與手上的做法。
 
-## 新對話從這裡開始
+[瀏覽技術目錄](CATALOG.md) · [看六個專案例子](architectures/README.md) · [下載 AI 單檔](https://raw.githubusercontent.com/Teafox113/Teafox-Technology-Library/main/AI_CONTEXT.md) · [讀取 JSON](https://raw.githubusercontent.com/Teafox113/Teafox-Technology-Library/main/technology-index.json)
 
-1. 讀取 [HANDOFF.md](HANDOFF.md)，確認實際完成狀態及下一步。
-2. 讀取 [AGENTS.md](AGENTS.md) 的選型規則。
-3. 用 [CATALOG.md](CATALOG.md) 或 [technology-index.json](technology-index.json) 找到相關條目。
-4. 只想提供一個檔案給 AI：使用 [AI_CONTEXT.md](AI_CONTEXT.md)。它包含版本、規則、架構與全部條目。
+## 從手上的問題開始
 
-**發布狀態：此版本已準備成獨立 Git 儲存庫；交付時尚未推送 GitHub。** 預定名稱為 `Teafox113/Teafox-Technology-Library`。名稱只是目的地，不能當成已存在的公開網址；請依 [publication.json](publication.json) 及實際遠端查核。完成發布後更新本段與交接狀態。
+| 想做的事 | 建議先讀 | 先確認什麼 |
+| --- | --- | --- |
+| 做有遠近層次的互動插畫 | [拆圖](knowledge/ART-04.md) → [多層視差](knowledge/SCENE-01.md) → [重新打光](knowledge/SCENE-02.md) | 畫面移到邊緣時，背景會不會露出缺口？ |
+| 選 2D 遊戲框架 | [PixiJS](knowledge/GAME-01.md) 與 [Phaser](knowledge/GAME-02.md) | 已經有遊戲邏輯，還是也需要場景、輸入與碰撞管理？ |
+| 讓角色眨眼、說話 | [分層動畫](knowledge/ANIM-01.md) 與 [網格變形](knowledge/ANIM-02.md) | 換幾張眼睛和嘴形圖就夠了嗎？轉頭時要顯示哪些原本看不見的部位？ |
+| 呈現可走動的 3D 場景 | [Three.js](knowledge/GAME-03.md) 與 [3D Gaussian Splatting](knowledge/RENDER-06.md) | 只要觀看，還是需要量測距離、碰撞和物件互動？ |
+| 在本機執行語言模型 | [本機推論](knowledge/AI-01.md) 與 [混合推論](knowledge/AI-02.md) | 同一模型與提示下，記憶體峰值和第一個 token 的等待時間各是多少？ |
+| 發布桌面工具 | [桌面封裝](knowledge/ENG-03.md) → [畫面測試](knowledge/AUTO-04.md) → [版本管理](knowledge/OPS-01.md) | 哪些功能必須使用作業系統權限？要支援哪些螢幕尺寸？ |
 
-## 技術範圍
+## 讓 AI 參與選型
 
-| 方向 | 代表內容 |
-| --- | --- |
-| 遊戲與圖形 | PixiJS、Phaser、Three.js、Godot、Canvas、WebGL、WebGPU |
-| 2.5D 與場景 | Sprite Stacking、多平面視差、Nano Banana Parallax、NB3 Light Switch |
-| 3D 與素材 | Gaussian Splatting、Spark、SuperSplat、Blender、Voxel、Tripo |
-| 角色與特效 | Cutout、Keshin2D、Live2D、Spine、Kimodo、Ming Design Layer、PixelFX |
-| 本地 AI | LM Studio、llama.cpp、Ollama、Strata、MoE 推論概念 |
-| 開發方法 | DemoLab、Agent Skills、Playwright、Ego Lite、Visual QA、CLI、MCP、RAG |
-| 工程與介面 | Rust、WASM、Python、React、TypeScript、Tauri、Electron、Git |
+把 [AI_CONTEXT.md](AI_CONTEXT.md) 上傳到對話，或提供[原始檔網址](https://raw.githubusercontent.com/Teafox113/Teafox-Technology-Library/main/AI_CONTEXT.md)。支援讀取儲存庫的工具可先查 [JSON 索引](technology-index.json)，只載入相關卡片。
 
-全部卡片與來源見 [技術目錄](CATALOG.md)；組合方式見 [架構筆記](architectures/README.md)。
+> 我正在做一個手機網頁，想讓插畫隨捲動呈現遠近層次。目前只有一張圖，希望維持現有的 HTML 和 CSS。請查閱 Teafox 技術庫，比較保留現有做法與導入其他技術的成本，列出相關卡片 ID、限制、來源和一個能在真機上驗證的小實驗。
 
-## 讓任意 AI 使用
+把範例的目標、平台與限制換成你的專案條件。若模型無法讀取網址，請提供檔案或卡片原文。詳見[跨 AI 使用指南](USE_WITH_ANY_AI.md)。
 
-技術庫以 UTF-8 Markdown、JSON 與 Python CLI 提供內容，不需要特定 AI API 或訂閱。能否自動讀取取決於各 AI 的宿主工具、檔案權限與網路能力。
+## 在本機查詢
 
-| 環境 | 使用方式 |
-| --- | --- |
-| 支援上傳文件的對話 AI | 上傳 `AI_CONTEXT.md`，並貼入下方指令 |
-| 支援讀取網址的 AI | 發布後提供 README、原始 Markdown 或 JSON 的確切網址 |
-| 本機開發代理 | 在該專案指令中指定本庫的可讀路徑 |
-| 本地模型 | 由 RAG 前端匯入，或由代理執行 CLI 後提供查詢結果 |
-| 沒有檔案／網路工具的模型 | 貼上與任務相關的卡片文字 |
-
-可直接使用的指令：
-
-> 請讀取 Teafox Technology Library 的 HANDOFF.md、AGENTS.md 與 technology-index.json，或我提供的 AI_CONTEXT.md。在規劃功能與技術選型時，主動提出相關技術 ID、用途、替代方案、限制與來源；保留現有架構並按需求取捨。無法存取時請明確說明。區分歷史筆記、官方文件與實測結果。每完成一個實質步驟，更新交接紀錄並保存。
-
-`CLAUDE.md`、`GEMINI.md` 與 `AGENTS.md` 是入口，不會讓其他專案或新對話自動取得此資料夾。詳見 [USE_WITH_ANY_AI.md](USE_WITH_ANY_AI.md)。
-
-## 查詢工具
-
-Python 3.9 以上，只有標準函式庫。查詢不執行上游程式、不下載模型、不呼叫 AI API。
+已安裝 Git 與 Python 3.9 以上版本即可使用，查詢工具只用 Python 標準函式庫。
 
 ```sh
+git clone https://github.com/Teafox113/Teafox-Technology-Library.git
+cd Teafox-Technology-Library
 python techlib.py list
-python techlib.py search "2.5D" --json
-python techlib.py search "光照"
-python techlib.py show SCENE-02
+python techlib.py search "視差" --json
+python techlib.py show SCENE-01
 python techlib.py compare GAME-01 GAME-02
-python techlib.py validate
 ```
 
-搜尋使用關鍵字排序；`compare` 並列資料，交由使用者或 AI 分析。這不是語意搜尋，也不自動判定最佳技術。
+`search` 依關鍵字匹配排序，`compare` 按指定順序列出卡片。這些命令在本機讀檔，不會把查詢送到外部服務，也不會下載模型。關鍵字搜尋不會自動推薦工具或判定商用資格。
 
-## 更新方式
+## 資料可信度與維護
 
-`technology-index.json` 是技術條目的唯一編輯來源；規則與架構另保存在 `AGENTS.md`、`architectures/README.md`。不要手動修改生成卡片、CATALOG 或 AI_CONTEXT。
+- **閱讀卡片**時，請區分上游文件、本庫建議與實測。收錄工具只表示它值得評估。採用前仍須核對所用版本、硬體、相依套件及授權。
+- **更新條目**時，從 [technology-index.json](technology-index.json) 修改，再執行 `python techlib.py sync` 與 `python -O techlib.py validate`。同步會更新目錄、卡片和 AI 單檔。詳見[維護指南](CONTRIBUTING.md)。
+- **查核版本**可從 [GitHub 公開儲存庫](https://github.com/Teafox113/Teafox-Technology-Library) 的 `main` 分支取得最新內容。[發布紀錄](publication.json) 保存已核對的來源提交與檔案雜湊。[驗證紀錄](verification/2026-12-13.md) 說明測試涵蓋範圍。
 
-```sh
-python techlib.py sync
-python -O techlib.py validate
-python -m unittest discover -s tests -v
-```
+[版本紀錄](CHANGELOG.md) · [維護交接](HANDOFF.md) · [Git 同步與發布](PUBLISH.md)
 
-`sync` 先檢查所有資料和路徑，再逐檔原子替換。整套檔案不是單一交易；若程序中斷，`validate` 可檢查不一致。資料更新後也更新 CHANGELOG 和 HANDOFF，再用 Git 保存。詳見 [CONTRIBUTING.md](CONTRIBUTING.md)。
-
-## Git 保存與發布
-
-交付包含原始檔與完整 Git bundle，可在其他環境還原提交紀錄。已存在的 Git 專案不需要重新初始化，也不應被本庫覆蓋。
-
-若在解壓後最外層找到 bundle，可執行：
-
-```sh
-git clone --branch main Teafox-Technology-Library-v1.1.1.bundle Teafox-Technology-Library-Git
-cd Teafox-Technology-Library-Git
-git remote -v
-python techlib.py validate
-```
-
-clone 自 bundle 的 `origin` 指向本地檔案，與 GitHub 無關。確認後再依 [PUBLISH.md](PUBLISH.md) 改用既有 GitHub 連線完成發布；不要改動其他產品的 remote。
-
-## 驗證與授權
-
-本次驗證技術庫資料一致性、查詢及錯誤處理。沒有逐項重查上游 LICENSE、安裝第三方工具或實測其效能。歷史敘述保留待查核標記。MCP server、公開網站及語意索引尚未實作。
-
-本庫未附第三方截圖、影片、字型、模型權重或完整原始碼。原創文件依 [LICENSE](LICENSE) 採 CC BY 4.0；原創程式及既有 Skill 原始檔採 [MIT](LICENSE-MIT)，以有權授權的部分為限。第三方權利見 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+原創文件及目錄依 [CC BY 4.0](LICENSE) 提供，原創程式和技能檔採 [MIT](LICENSE-MIT)，均限於貢獻者有權授權的部分。第三方程式、模型、字型與素材另見[第三方權利說明](THIRD_PARTY_NOTICES.md)。

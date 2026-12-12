@@ -1,11 +1,21 @@
-# RENDER-06｜3D Gaussian Splatting / Spark / SuperSplat
+# RENDER-06｜3D Gaussian Splatting / Spark / SuperSplat / gsplat
 
-高斯潑濺、點雲、混合三維渲染
+以多視角照片重建可漫遊場景，另用網格處理碰撞
 
-- 原理與取捨：以帶透明度與方向的三維高斯表示場景；可搭配 mesh 碰撞代理、LOD、壓縮、像素化 shader。動態與 4D GS 是延伸方向，不代表每個渲染器皆支援。訓練與播放需求不同；不當作精確工程量測。
-- 來源：https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/ https://github.com/sparkjsdev/spark https://github.com/playcanvas/supersplat https://github.com/nerfstudio-project/gsplat
+- 3D Gaussian Splatting（3DGS，高斯潑濺）用具有位置、形狀、方向、顏色與不透明度的高斯分布重現不同視角的畫面。適合實景導覽。需要精確尺寸或碰撞邊界時，另備經校準的幾何資料或簡化網格（mesh）。
+- 已有場景檔時，可先用 SuperSplat 在瀏覽器檢視、編修和最佳化，再用 Spark 整合進 Three.js。若要自行訓練或研究光柵化流程，再評估使用 CUDA 的 gsplat。
+- 在目標裝置沿固定路線比較壓縮與不同細節層級（LOD）的首次載入時間、記憶體、幀率及近景破綻。若需要動態場景，另查渲染器與檔案格式對 4D GS 的支援。
 
-## 驗證與授權
-歷史研究紀錄；本次未重新查核上游，未本機實測。
+## 查核範圍與授權
 
-目前版本授權待查；程式、模型權重、素材與服務條款分別確認。
+2026-12-13　已核對原始研究、三套工具的分工與 Spark 的 LOD 文件。未測場景效能或 4D GS 相容性。
+
+原始研究、訓練程式、檢視器與相片各有不同來源。確認場景資料的拍攝、處理與發布權限。
+
+## 參考資料
+
+- [3D Gaussian Splatting 原始研究](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/)
+- [Spark 渲染器](https://github.com/sparkjsdev/spark)
+- [Spark 細節層級設定](https://sparkjs.dev/docs/lod-getting-started/)
+- [SuperSplat 編輯器](https://github.com/playcanvas/supersplat)
+- [gsplat 光柵化函式庫](https://github.com/nerfstudio-project/gsplat)

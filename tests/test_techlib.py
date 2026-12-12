@@ -88,6 +88,28 @@ class TechlibTests(unittest.TestCase):
                 self.assertIn(relative, result.stderr)
                 path.write_bytes(before)
 
+    def test_source_changes_reach_cards_and_portable_context(self):
+        self.require_success("sync")
+        self.data["entries"][0]["sources"] = ["https://example.com/new-reference"]
+        self.data["entries"][0]["source_titles"] = ["技術文件"]
+        self.write_data()
+        stale = self.cli("validate", optimized=True)
+        self.assertNotEqual(stale.returncode, 0)
+        for name in ("knowledge/GAME-01.md", "AI_CONTEXT.md"):
+            self.assertIn(name, stale.stderr)
+        self.require_success("sync")
+        self.require_success("validate")
+        for name in ("knowledge/GAME-01.md", "AI_CONTEXT.md"):
+            content = (self.root / name).read_text(encoding="utf-8")
+            self.assertEqual(content.count("https://example.com/new-reference"), 1)
+            self.assertIn("[技術文件](https://example.com/new-reference)", content)
+            self.assertEqual(content.count("\n# "), 0)
+        context = (self.root / "AI_CONTEXT.md").read_text(encoding="utf-8")
+        self.assertIn("<https://example.com/>", context)
+        self.data["entries"][0]["source_titles"] = []
+        self.write_data()
+        self.assertNotEqual(self.cli("sync").returncode, 0)
+
     def test_invalid_tail_entry_does_not_partially_update_earlier_cards(self):
         self.require_success("sync")
         before = self.snapshot()

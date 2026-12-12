@@ -1,15 +1,20 @@
 # ANIM-02｜Keshin2D / Mesh Deformation
 
-AI 輔助可動 2D 角色
+在支援 WebGL2 的瀏覽器中，以表情追蹤和語音驅動分層角色
 
-- 原始專案：https://github.com/rotejin/Keshin2D ｜ 展示：https://rotejin.github.io/Keshin2D/
-- 技術：AI Parts Generation、透明 PNG 拆圖、遮擋區補繪、部件定位、WebGL2 mesh deformation、keyshape 插值、MediaPipe face tracking、母音口型、次級動畫與 JSON 模型描述。
-- 適用：桌寵、NPC、RPG 立繪、Chrome 吉祥物、VTuber 概念原型。較純 Cutout 自然，但不是 Live2D Cubism 相容替代品。
-- 限制：核心歷史查得 MIT；第三方依賴、模型及素材須另查。作者生成流程使用 Windows、Python 3.10+、Node.js 22+、具圖片生成能力的 Codex CLI 等；生成端並非必然離線或免費。播放端 Chrome/Edge 曾有作者驗證，Safari/iOS 與非人形角色需實測。
-- 製作文件：https://github.com/rotejin/Keshin2D/tree/main/partsgen ｜ https://github.com/rotejin/Keshin2D/blob/main/partsgen/MASTER_PROMPT.md
-- 流程：拆圖與遮擋補繪 → 網格及表情參數 → 預覽修正。
+- 製作桌寵、NPC 立繪或 VTuber 原型時，可先用現有模型試滑鼠跟隨、MediaPipe 臉部追蹤和母音口型。播放端讀取 model.json 和 PNG 部件，透過網格變形與關鍵形狀（keyshape）控制表情。
+- 播放格式與 Live2D Cubism 分開評估。自製模型需要另一套流程。作者的 partsgen 工具用具備圖片生成功能的 Codex CLI 重繪部件，搭配 Python、Node.js 和 Real-ESRGAN 做切圖、定位及預覽。估算成本時要計入圖片生成用量與人工修圖時間。
+- 作者在 Windows 驗證製作工具，並以 Chrome 和 Edge 測試播放。若要支援 Safari、行動裝置或非人形角色，先用代表性素材測試追蹤和變形，再規劃量產。
 
-## 驗證與授權
-歷史研究紀錄；本次未重新查核上游，未本機實測。
+## 查核範圍與授權
 
-目前版本授權待查；程式、模型權重、素材與服務條款分別確認。 歷史紀錄：核心 MIT（未重新核實）。
+2026-12-13　已核對作者的製作與播放文件。相容性為上游紀錄，未實測展示頁或自製模型。
+
+Keshin2D 主儲存庫標示 MIT。製作流程中的生成服務、模型權重、角色與範例素材須另查。
+
+## 參考資料
+
+- [Keshin2D 專案與播放需求](https://github.com/rotejin/Keshin2D)
+- [partsgen 製作指南](https://github.com/rotejin/Keshin2D/blob/main/partsgen/README.md)
+- [作者的製作流程範本](https://github.com/rotejin/Keshin2D/blob/main/partsgen/MASTER_PROMPT.md)
+- [作者的瀏覽器展示頁](https://rotejin.github.io/Keshin2D/)

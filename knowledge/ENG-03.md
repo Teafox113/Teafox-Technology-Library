@@ -1,13 +1,20 @@
 # ENG-03｜Tauri / Electron
 
-桌面應用封裝
+封裝桌面工具時，比較系統 WebView 與內建 Chromium 的取捨
 
-- 用途：將 Web UI 封裝成桌面應用；透過原生層處理檔案、視窗、系統功能。
-- 適用：桌寵、PDF/EPUB 工具、本地 AI 助手。Tauri 常可減少內嵌瀏覽器體積，Electron 提供較一致的 Chromium 環境；實際體積及效能需量測。
-- 限制：透明視窗、永遠置頂、點擊穿透、跨平台托盤、簽章及行動裝置能力均須按平台驗證；禁止不必要的系統權限與任意 IPC。
-- 來源：https://tauri.app/ ｜ https://www.electronjs.org/
+- 將 Web 介面做成 PDF／EPUB 閱讀器、桌寵或本機 AI 助手時，Tauri 使用作業系統提供的 WebView，可省去隨程式附帶完整瀏覽器的需求。Windows、macOS 和 Linux 採用不同的 WebView，需分平台測試。
+- Electron 隨程式提供 Chromium 與 Node.js，便於固定瀏覽器版本。選型時用同一個畫面比較安裝包大小、首次啟動時間與閒置記憶體，並測試簽章及更新流程。
+- 桌寵尤其要逐一驗證透明視窗、永遠置頂、滑鼠點擊穿透和系統匣。檔案與系統操作只開放必要功能，Tauri 可按視窗設定 capabilities，Electron 應限制跨程序通訊（IPC）介面並檢查訊息來源。
 
-## 驗證與授權
-歷史研究紀錄；本次未重新查核上游，未本機實測。
+## 查核範圍與授權
 
-目前版本授權待查；程式、模型權重、素材與服務條款分別確認。
+2026-12-13　已核對兩種桌面架構的瀏覽器來源及權限控制方式。安裝體積、資源用量與視窗行為仍需分平台實測。
+
+依各平台實際打包的執行環境、外掛與原生函式庫，核對授權及隨附聲明。
+
+## 參考資料
+
+- [Tauri 程序架構](https://v2.tauri.app/concept/process-model/)
+- [Tauri 權限設定](https://v2.tauri.app/security/capabilities/)
+- [Electron 架構與使用指南](https://www.electronjs.org/docs/latest/)
+- [Electron 安全性建議](https://www.electronjs.org/docs/latest/tutorial/security)

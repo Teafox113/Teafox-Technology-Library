@@ -1,15 +1,17 @@
 # Teafox Technology Library
 
-> Vendor-neutral technology selection notes in Traditional Chinese, with English names. Version 1.1.1; 37 groups. Entries are options, not installed capabilities or blanket licenses.
+> A collection of 37 technology selection notes in Traditional Chinese with searchable English names. Compare candidates with the existing approach and cite entry IDs. Check the scope of each source before treating a recommendation as a test result.
 
-## Entry points
+## Project planning
 
-- [Handoff](HANDOFF.md): Completed work, publication status and next steps.
-- [AI context](AI_CONTEXT.md): Portable rules, architectures and complete cards.
-- [Catalog](CATALOG.md): Topic index.
-- [JSON index](technology-index.json): Canonical editable entries.
-- [Agent guidance](AGENTS.md): Selection and maintenance workflow.
-- [Use with any AI](USE_WITH_ANY_AI.md): File, local-agent and retrieval options.
-- [Third-party notices](THIRD_PARTY_NOTICES.md): Separate rights and verification gaps.
+- [Catalog](https://github.com/Teafox113/Teafox-Technology-Library/blob/main/CATALOG.md) — Browse topics and open individual cards.
+- [Portable context](https://raw.githubusercontent.com/Teafox113/Teafox-Technology-Library/main/AI_CONTEXT.md) — Guidance, six design examples and all cards in one file.
+- [JSON index](https://raw.githubusercontent.com/Teafox113/Teafox-Technology-Library/main/technology-index.json) — Canonical entries, references and review notes.
+- [Usage guide](https://github.com/Teafox113/Teafox-Technology-Library/blob/main/USE_WITH_ANY_AI.md) — Choose an access method for your environment.
 
-This is a convenience index, not a guarantee of discovery, loading, network access or support by any AI host. Read publication.json before assuming a public remote exists.
+## Maintenance
+
+- [Contributor guide](https://github.com/Teafox113/Teafox-Technology-Library/blob/main/CONTRIBUTING.md)
+- [Agent guidance](https://github.com/Teafox113/Teafox-Technology-Library/blob/main/AGENTS.md)
+- [Handoff](https://github.com/Teafox113/Teafox-Technology-Library/blob/main/HANDOFF.md)
+- [Third-party notices](https://github.com/Teafox113/Teafox-Technology-Library/blob/main/THIRD_PARTY_NOTICES.md)
