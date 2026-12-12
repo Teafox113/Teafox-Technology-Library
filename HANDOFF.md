@@ -17,6 +17,7 @@
 5. **文案審校。** 首頁改從使用情境導向卡片，補寫六個架構範例。逐條調整 37 組摘要、適用條件與驗證方式。補齊 RENDER-02、RENDER-04、RENDER-05、ART-01、ANIM-01、FX-02 的參考資料。
 6. **來源同步。** 由索引中的 `sources` 和 `source_titles` 產生具名連結，統一輸出到卡片與 AI 單檔。新增來源變更回歸測試。原始的 7 項測試保留，現共 8 項。
 7. **校訂版驗證。** 比對原始 37 組 ID、分類與路徑，核對 98 處庫內連結，以及 140 筆引用在卡片和 AI 單檔的對應關係。重複同步後檔案內容相同。Windows 上 7 項測試通過，符號連結測試因環境限制跳過。
+8. **校訂版發布。** [58e35d3](https://github.com/Teafox113/Teafox-Technology-Library/commit/58e35d3ecaac8bc644946a0fb93ded48a6cd613a) 已推送。02:27:02 核對本機、遠端與 API 提交碼，匿名下載的 README、AI_CONTEXT、JSON 索引與目錄均與本機逐位元組相符。[Linux CI 的 8 項測試](https://github.com/Teafox113/Teafox-Technology-Library/actions/runs/49009966900)全數通過，含來源同步和符號連結防護。已更新 GitHub 繁體中文簡介與發布紀錄。
 
 ## 接手操作
 
