@@ -1,0 +1,15 @@
+# Teafox Technology Library
+
+> Vendor-neutral technology selection notes in Traditional Chinese, with English names. Version 1.1.1; 37 groups. Entries are options, not installed capabilities or blanket licenses.
+
+## Entry points
+
+- [Handoff](HANDOFF.md): Completed work, publication status and next steps.
+- [AI context](AI_CONTEXT.md): Portable rules, architectures and complete cards.
+- [Catalog](CATALOG.md): Topic index.
+- [JSON index](technology-index.json): Canonical editable entries.
+- [Agent guidance](AGENTS.md): Selection and maintenance workflow.
+- [Use with any AI](USE_WITH_ANY_AI.md): File, local-agent and retrieval options.
+- [Third-party notices](THIRD_PARTY_NOTICES.md): Separate rights and verification gaps.
+
+This is a convenience index, not a guarantee of discovery, loading, network access or support by any AI host. Read publication.json before assuming a public remote exists.

@@ -1,0 +1,39 @@
+# 技術索引 / Catalog
+
+- [UI-01 — UI8 Forge / Figma](knowledge/UI-01.md)：互動原型、UI 設計
+- [UI-02 — React / TypeScript / CSS / Motion](knowledge/UI-02.md)：應用介面與動畫
+- [ENG-01 — Rust / WebAssembly](knowledge/ENG-01.md)：本機高效能運算
+- [ENG-02 — Python / OpenCV / Pillow](knowledge/ENG-02.md)：影像、資料與素材自動化
+- [ENG-03 — Tauri / Electron](knowledge/ENG-03.md)：桌面應用封裝
+- [GAME-01 — PixiJS](knowledge/GAME-01.md)：2D 高效能渲染
+- [GAME-02 — Phaser](knowledge/GAME-02.md)：2D 網頁遊戲
+- [GAME-03 — Three.js](knowledge/GAME-03.md)：網頁 3D 渲染
+- [GAME-04 — Godot](knowledge/GAME-04.md)：完整 2D/3D 遊戲引擎
+- [RENDER-01 — Canvas / WebGL / WebGPU](knowledge/RENDER-01.md)：圖形渲染與 GPU 運算
+- [RENDER-02 — Sprite Sheet / Texture Atlas](knowledge/RENDER-02.md)：素材動畫與渲染批次
+- [RENDER-03 — Sprite Stacking](knowledge/RENDER-03.md)：水平切片偽 3D
+- [RENDER-04 — Billboard / Parallax / Mode 7](knowledge/RENDER-04.md)：偽 3D、視差與透視
+- [RENDER-05 — Voxel / Low-poly / Instancing](knowledge/RENDER-05.md)：立體場景及大量物件
+- [ART-01 — Pixel Gameart 分級](knowledge/ART-01.md)：像素美術工時控制
+- [ART-02 — Tripo / Blender / MagicaVoxel](knowledge/ART-02.md)：模型與素材製作
+- [ART-03 — Real-ESRGAN](knowledge/ART-03.md)：圖片超解析
+- [ANIM-01 — Cutout Rigging / Pseudo-Live2D](knowledge/ANIM-01.md)：分層角色動畫
+- [ANIM-02 — Keshin2D / Mesh Deformation](knowledge/ANIM-02.md)：AI 輔助可動 2D 角色
+- [ANIM-03 — Live2D Cubism / Spine / 2D Bones](knowledge/ANIM-03.md)：進階角色 Rigging
+- [ANIM-04 — NVIDIA Kimodo](knowledge/ANIM-04.md)：AI 人形骨架動作
+- [ANIM-05 — MediaPipe / Lip Sync / TTS](knowledge/ANIM-05.md)：追蹤、語音與表情
+- [FX-01 — PixelFX / Procedural VFX](knowledge/FX-01.md)：程序化像素特效
+- [FX-02 — Game Feel / Animation Timing](knowledge/FX-02.md)：遊戲手感及回饋
+- [AI-01 — LM Studio / llama.cpp / Ollama](knowledge/AI-01.md)：通用本地 LLM
+- [AI-02 — Strata / Hybrid MoE Inference](knowledge/AI-02.md)：大型稀疏模型推論
+- [AI-03 — Codex / Claude Code / Agent Skills](knowledge/AI-03.md)：AI 程式開發
+- [AUTO-01 — Ego Lite / Playwright](knowledge/AUTO-01.md)：瀏覽器代理及測試
+- [AUTO-02 — CLI / MCP / RAG](knowledge/AUTO-02.md)：工具與知識庫整合
+- [OPS-01 — Git / GitHub / CI](knowledge/OPS-01.md)：版本管理、測試、發布
+- [ART-04 — Ming Design Layer / AI Layer Decomposition](knowledge/ART-04.md)：透明圖層、遞迴拆圖、遮擋補繪
+- [RENDER-06 — 3D Gaussian Splatting / Spark / SuperSplat](knowledge/RENDER-06.md)：高斯潑濺、點雲、混合三維渲染
+- [SCENE-01 — Nano Banana Parallax / Multi-plane Parallax](knowledge/SCENE-01.md)：2.5D 多平面視差、捲動運鏡、透明素材
+- [SCENE-02 — NB3 Light Switch / Image-based Relighting](knowledge/SCENE-02.md)：光照拆層、重新打光、深度圖、法線圖
+- [RENDER-07 — Depth Map / Normal Map / GLSL Shader](knowledge/RENDER-07.md)：深度估計、法線估計、即時光影與後製
+- [AUTO-03 — Gemini DemoLab / Agent Skills](knowledge/AUTO-03.md)：研究、前端設計、視差流程、視覺 QA
+- [AUTO-04 — Automated Visual QA / Sharp](knowledge/AUTO-04.md)：自動截圖、響應式驗證、圖像壓縮

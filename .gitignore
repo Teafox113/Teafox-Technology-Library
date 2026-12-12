@@ -1,0 +1,10 @@
+.env
+.env.*
+__pycache__/
+*.pyc
+.venv/
+private/
+.DS_Store
+.techlib-*.tmp
+*.bundle
+*.zip
