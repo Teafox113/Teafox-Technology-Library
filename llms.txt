@@ -1,6 +1,6 @@
 # Teafox Technology Library
 
-> A collection of 37 technology selection notes in Traditional Chinese with searchable English names. Compare candidates with the existing approach and cite entry IDs. Check the scope of each source before treating a recommendation as a test result.
+> A collection of 38 technology selection notes in Traditional Chinese with searchable English names. Compare candidates with the existing approach and cite entry IDs. Check the scope of each source before treating a recommendation as a test result.
 
 ## Project planning
 

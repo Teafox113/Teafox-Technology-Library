@@ -4,7 +4,7 @@
 
 | 工具能讀取什麼 | 建議提供的資料 |
 | --- | --- |
-| 一份附件 | [AI_CONTEXT.md](https://raw.githubusercontent.com/Teafox113/Teafox-Technology-Library/main/AI_CONTEXT.md) 含選型原則、六個範例和 37 張卡片 |
+| 一份附件 | [AI_CONTEXT.md](AI_CONTEXT.md) 含選型原則、六個範例和 38 張卡片 |
 | 公開網址 | [JSON 索引](https://raw.githubusercontent.com/Teafox113/Teafox-Technology-Library/main/technology-index.json) 或 [Markdown 單檔](https://raw.githubusercontent.com/Teafox113/Teafox-Technology-Library/main/AI_CONTEXT.md) |
 | 本機儲存庫 | [目錄](CATALOG.md) 與相關的 `knowledge/*.md` |
 | 少量文字 | 只貼兩三張候選卡片，保留 ID、來源與查核狀態 |

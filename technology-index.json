@@ -1,6 +1,6 @@
 {
-  "version": "1.1.1",
-  "updated": "2026-12-13",
+  "version": "1.2.0",
+  "updated": "2026-12-14",
   "entries": [
     {
       "id": "UI-01",
@@ -562,7 +562,7 @@
       "id": "AI-03",
       "name": "Codex / Claude Code / Agent Skills",
       "summary": "用專案指令保存選型原則，用技能重複執行有明確步驟的工作",
-      "notes": "- 將共用技術庫位置、測試命令和交付要求寫進專案指令。Codex 可讀取 AGENTS.md，Claude Code 可由 CLAUDE.md 引用共用規則。新專案先請代理列出實際讀到的指令檔與相關技術 ID。\n- 需要反覆做相同的程式審查或發布檢查時，再把步驟寫成 SKILL.md，附上必要範例與腳本。若只是一兩條固定偏好，保留在專案指令即可。\n- 採用第三方技能前，先看它會讀寫哪些檔案、執行哪些命令、連到哪些服務。依工作範圍設定權限，在測試分支檢查變更與測試結果。",
+      "notes": "- 將共用技術庫位置、測試命令和交付要求寫進專案指令。Codex 可讀取 AGENTS.md，Claude Code 可由 CLAUDE.md 引用共用規則。新專案先請代理列出實際讀到的指令檔與相關技術 ID。\n- 需要反覆做相同的程式審查或發布檢查時，再把步驟寫成 SKILL.md，附上必要範例與腳本。若只是一兩條固定偏好，保留在專案指令即可。\n- 採用第三方技能前，先看它會讀寫哪些檔案、執行哪些命令、連到哪些服務。依工作範圍設定權限，在測試分支檢查變更與測試結果。\n- Teafox Skills 將技能實作與選型筆記分開維護。規劃用 technology-selection 與 app-project-init，開發時可用 version-backup（OPS-02）及 project-handoff。交付前用 app-release-check，獲准分享後再用 friend-playtest-deploy。要把實測整理成卡片可用 technology-library-update。",
       "category": "AI",
       "sources": [
         "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
@@ -570,7 +570,8 @@
         "https://code.claude.com/docs/en/memory",
         "https://code.claude.com/docs/en/skills",
         "https://code.claude.com/docs/en/security",
-        "https://agentskills.io/specification"
+        "https://agentskills.io/specification",
+        "https://github.com/Teafox113/Teafox-Skills"
       ],
       "source_titles": [
         "Codex 的 AGENTS.md 規則",
@@ -578,9 +579,10 @@
         "Claude Code 的專案記憶",
         "Claude Code 技能",
         "Claude Code 安全性說明",
-        "Agent Skills 格式規格"
+        "Agent Skills 格式規格",
+        "Teafox Skills 通用技能與測試"
       ],
-      "verification": "2026-12-13　已核對兩款代理的指令檔說明與 Agent Skills 格式。個別專案的載入順序和可用權限仍需現場確認。",
+      "verification": "2026-12-13　已核對兩款代理的指令檔說明與 Agent Skills 格式。個別專案的載入順序和可用權限仍需現場確認。 2026-12-14　Teafox Skills 的 7 份技能通過格式檢查。測試涵蓋備份與靜態發布目錄檢查，未驗證所有代理或主機服務。",
       "license_status": "分別檢查開發工具的服務條款、每份技能的授權，以及附帶腳本和範例素材的權利。",
       "path": "knowledge/AI-03.md"
     },
@@ -799,6 +801,30 @@
       "verification": "2026-12-13　已核對 Playwright 的截圖比較、動態偏好模擬，以及 sharp 的裁切與 WebP 輸出。尚未建立特定產品的基準圖。",
       "license_status": "確認測試資料、字型、截圖與圖片處理套件的使用範圍。公開測試報告前移除個資。",
       "path": "knowledge/AUTO-04.md"
+    },
+    {
+      "id": "OPS-02",
+      "name": "Teafox version-backup / SQLite 增量備份",
+      "summary": "在大幅修改前保存工作目錄，保留未提交的變更，並將舊版還原到新資料夾",
+      "notes": "- 已有 Git 提交且只要查歷史時，優先用 OPS-01。還需保存未提交的內容或專案沒有 Git 時，可用 version-backup。先暫停寫入、預覽範圍，再用相同排除條件建立還原點。Git 根目錄會讀取受追蹤及未被忽略的未追蹤檔案，另排除連結、相依目錄及部分敏感檔案。\n- 每個版本記錄相對路徑、檔案雜湊與區塊清單。SQLite 只寫入缺少的 1 MiB 區塊。檔案仍須重新讀取，前段插入資料可能使後續區塊全部改變。預設的同磁碟備份未加密，需另做異地備份並檢查私人資料。\n- 驗證方法：建立兩個版本，增刪檔案並改動大型檔案的末段。用 diff 核對清單、verify 檢查雜湊、restore 將舊版寫到新目錄，再比對原始位元組與現有專案。另在測試副本破壞一個區塊，確認工具拒絕還原。",
+      "category": "OPS",
+      "sources": [
+        "https://github.com/Teafox113/Teafox-Skills/tree/4dfe1207cd52dd364a3993f8a0d90a75f529c80b/skills/version-backup",
+        "https://github.com/Teafox113/Teafox-Skills/blob/4dfe1207cd52dd364a3993f8a0d90a75f529c80b/tests/test_backup.py",
+        "https://docs.python.org/3.12/library/hashlib.html",
+        "https://docs.python.org/3.12/library/sqlite3.html",
+        "https://git-scm.com/docs/git-ls-files"
+      ],
+      "source_titles": [
+        "Teafox 版本備份技能與程式",
+        "增量、還原與損壞測試",
+        "Python SHA-256",
+        "Python SQLite 交易處理",
+        "Git 檔案清單與排除規則"
+      ],
+      "verification": "2026-12-14　Windows、Python 3.12 實測 10 項備份測試通過，含 Git 與非 Git、版本比對、隔離還原、跨專案防護和損壞偵測。未驗證執行中的資料庫一致性、檔案權限完整保留或異地災難復原。",
+      "license_status": "公開提供技能原始碼。再散布前確認技能與備份內容各自的使用權，私人還原點須與公開成品隔離。",
+      "path": "knowledge/OPS-02.md"
     }
   ]
 }

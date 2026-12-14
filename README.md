@@ -1,6 +1,6 @@
 # Teafox Technology Library
 
-**技術選型筆記** · v1.1.1 · 2026-12-13 · 11 類、37 組技術 · 繁體中文
+**技術選型筆記** · v1.2.0 · 2026-12-14 · 11 類、38 組技術 · 繁體中文
 
 做一個會隨滑鼠移動的插畫場景，需要完整的 3D 引擎嗎？如果鏡頭只移動一小段，先把前景、主體和背景分開，測試三層視差。如果觀眾還要繞到物件背後，再評估建模和 3D 渲染的成本。
 
@@ -18,8 +18,11 @@
 | 呈現可走動的 3D 場景 | [Three.js](knowledge/GAME-03.md) 與 [3D Gaussian Splatting](knowledge/RENDER-06.md) | 只要觀看，還是需要量測距離、碰撞和物件互動？ |
 | 在本機執行語言模型 | [本機推論](knowledge/AI-01.md) 與 [混合推論](knowledge/AI-02.md) | 同一模型與提示下，記憶體峰值和第一個 token 的等待時間各是多少？ |
 | 發布桌面工具 | [桌面封裝](knowledge/ENG-03.md) → [畫面測試](knowledge/AUTO-04.md) → [版本管理](knowledge/OPS-01.md) | 哪些功能必須使用作業系統權限？要支援哪些螢幕尺寸？ |
+| 保存尚未提交的修改 | [Git 版本管理](knowledge/OPS-01.md) → [本機還原點](knowledge/OPS-02.md) | 要納入哪些檔案？能否在新目錄還原並通過驗證？ |
 
 ## 讓 AI 參與選型
+
+[Teafox Skills](https://github.com/Teafox113/Teafox-Skills) 收錄可獨立使用的通用技能，包含專案初始化、交接、備份、驗收、試玩部署與技術庫維護。
 
 把 [AI_CONTEXT.md](AI_CONTEXT.md) 上傳到對話，或提供[原始檔網址](https://raw.githubusercontent.com/Teafox113/Teafox-Technology-Library/main/AI_CONTEXT.md)。支援讀取儲存庫的工具可先查 [JSON 索引](technology-index.json)，只載入相關卡片。
 

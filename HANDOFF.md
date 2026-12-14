@@ -1,8 +1,14 @@
 # Teafox 技術庫維護交接
 
-**v1.1.1 · 2026-12-13（台北時間）**　[公開儲存庫](https://github.com/Teafox113/Teafox-Technology-Library) · [查閱目錄](CATALOG.md) · [AI 單檔](https://raw.githubusercontent.com/Teafox113/Teafox-Technology-Library/main/AI_CONTEXT.md) · [發布狀態](publication.json)
+**v1.2.0 · 2026-12-14（台北時間）**　[公開儲存庫](https://github.com/Teafox113/Teafox-Technology-Library) · [查閱目錄](CATALOG.md) · [AI 單檔](https://raw.githubusercontent.com/Teafox113/Teafox-Technology-Library/main/AI_CONTEXT.md) · [發布狀態](publication.json)
 
-## 目前狀態
+## 2026-12-14 維護紀錄
+
+1. **範圍與設計。** 從乾淨的 a5cbe26 工作副本開始，比對 AI-03 與 OPS-01，規劃 OPS-02 補充未提交檔案的本機還原點。技能程式獨立維護，技術庫收錄作法、限制和驗證依據。
+2. **通用技能與技術卡。** [Teafox Skills 4dfe120](https://github.com/Teafox113/Teafox-Skills/commit/4dfe1207cd52dd364a3993f8a0d90a75f529c80b) 收錄 7 個通用技能，16 項本機測試通過，已核對遠端提交及公開備份程式的 SHA-256。更新 AI-03、新增 OPS-02 與目錄入口。
+3. **同步驗證。** 38 張卡片通過一般與最佳化模式檢查，保留原有 37 個 ID 與路徑。Windows 本機測試通過 7 項，符號連結測試因環境限制跳過。搜尋 version-backup 可找到 OPS-02 與 AI-03。
+
+## v1.1.1 公開狀態
 
 - **已發布。** GitHub 預設分支為 `main`。37 個原始條目 ID 和路徑全部保留，涵蓋 11 類。可從 [JSON 索引](https://raw.githubusercontent.com/Teafox113/Teafox-Technology-Library/main/technology-index.json) 讀取個別條目。
 - **查核範圍。** 已逐條審校用途、限制和來源，並測試本庫的查詢與同步工具。第三方功能依各卡片記載的文件範圍查核。未逐項執行第三方程式、跑效能測試或完成商用授權審查。

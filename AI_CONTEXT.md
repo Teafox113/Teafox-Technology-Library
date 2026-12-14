@@ -1,8 +1,8 @@
 # Teafox Technology Library — AI Context
 
-- 版本：1.1.1
-- 更新日期：2026-12-13
-- 技術條目：37 組
+- 版本：1.2.0
+- 更新日期：2026-12-14
+- 技術條目：38 組
 - 本檔包含選型原則、架構範例與完整卡片。請依需求選讀，引用條目 ID 與來源。
 - 本檔由 technology-index.json、AGENTS.md 與 architectures/README.md 生成。離線副本需另行更新。
 
@@ -609,10 +609,11 @@ Strata 主儲存庫標示 MIT。模型、量化檔和其他後端套件須依實
 - 將共用技術庫位置、測試命令和交付要求寫進專案指令。Codex 可讀取 AGENTS.md，Claude Code 可由 CLAUDE.md 引用共用規則。新專案先請代理列出實際讀到的指令檔與相關技術 ID。
 - 需要反覆做相同的程式審查或發布檢查時，再把步驟寫成 SKILL.md，附上必要範例與腳本。若只是一兩條固定偏好，保留在專案指令即可。
 - 採用第三方技能前，先看它會讀寫哪些檔案、執行哪些命令、連到哪些服務。依工作範圍設定權限，在測試分支檢查變更與測試結果。
+- Teafox Skills 將技能實作與選型筆記分開維護。規劃用 technology-selection 與 app-project-init，開發時可用 version-backup（OPS-02）及 project-handoff。交付前用 app-release-check，獲准分享後再用 friend-playtest-deploy。要把實測整理成卡片可用 technology-library-update。
 
 #### 查核範圍與授權
 
-2026-12-13　已核對兩款代理的指令檔說明與 Agent Skills 格式。個別專案的載入順序和可用權限仍需現場確認。
+2026-12-13　已核對兩款代理的指令檔說明與 Agent Skills 格式。個別專案的載入順序和可用權限仍需現場確認。 2026-12-14　Teafox Skills 的 7 份技能通過格式檢查。測試涵蓋備份與靜態發布目錄檢查，未驗證所有代理或主機服務。
 
 分別檢查開發工具的服務條款、每份技能的授權，以及附帶腳本和範例素材的權利。
 
@@ -624,6 +625,7 @@ Strata 主儲存庫標示 MIT。模型、量化檔和其他後端套件須依實
 - [Claude Code 技能](https://code.claude.com/docs/en/skills)
 - [Claude Code 安全性說明](https://code.claude.com/docs/en/security)
 - [Agent Skills 格式規格](https://agentskills.io/specification)
+- [Teafox Skills 通用技能與測試](https://github.com/Teafox113/Teafox-Skills)
 
 ### AUTO-01｜Ego Lite / Playwright
 
@@ -834,3 +836,25 @@ DemoLab 儲存庫標示 Apache-2.0。服務存取、生成輸出及外部素材�
 - [Playwright 無障礙測試](https://playwright.dev/docs/accessibility-testing)
 - [sharp 尺寸與裁切操作](https://sharp.pixelplumbing.com/api-resize/)
 - [sharp 圖片輸出格式](https://sharp.pixelplumbing.com/api-output/)
+
+### OPS-02｜Teafox version-backup / SQLite 增量備份
+
+在大幅修改前保存工作目錄，保留未提交的變更，並將舊版還原到新資料夾
+
+- 已有 Git 提交且只要查歷史時，優先用 OPS-01。還需保存未提交的內容或專案沒有 Git 時，可用 version-backup。先暫停寫入、預覽範圍，再用相同排除條件建立還原點。Git 根目錄會讀取受追蹤及未被忽略的未追蹤檔案，另排除連結、相依目錄及部分敏感檔案。
+- 每個版本記錄相對路徑、檔案雜湊與區塊清單。SQLite 只寫入缺少的 1 MiB 區塊。檔案仍須重新讀取，前段插入資料可能使後續區塊全部改變。預設的同磁碟備份未加密，需另做異地備份並檢查私人資料。
+- 驗證方法：建立兩個版本，增刪檔案並改動大型檔案的末段。用 diff 核對清單、verify 檢查雜湊、restore 將舊版寫到新目錄，再比對原始位元組與現有專案。另在測試副本破壞一個區塊，確認工具拒絕還原。
+
+#### 查核範圍與授權
+
+2026-12-14　Windows、Python 3.12 實測 10 項備份測試通過，含 Git 與非 Git、版本比對、隔離還原、跨專案防護和損壞偵測。未驗證執行中的資料庫一致性、檔案權限完整保留或異地災難復原。
+
+公開提供技能原始碼。再散布前確認技能與備份內容各自的使用權，私人還原點須與公開成品隔離。
+
+#### 參考資料
+
+- [Teafox 版本備份技能與程式](https://github.com/Teafox113/Teafox-Skills/tree/4dfe1207cd52dd364a3993f8a0d90a75f529c80b/skills/version-backup)
+- [增量、還原與損壞測試](https://github.com/Teafox113/Teafox-Skills/blob/4dfe1207cd52dd364a3993f8a0d90a75f529c80b/tests/test_backup.py)
+- [Python SHA-256](https://docs.python.org/3.12/library/hashlib.html)
+- [Python SQLite 交易處理](https://docs.python.org/3.12/library/sqlite3.html)
+- [Git 檔案清單與排除規則](https://git-scm.com/docs/git-ls-files)
