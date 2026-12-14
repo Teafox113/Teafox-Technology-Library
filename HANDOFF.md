@@ -7,6 +7,7 @@
 1. **範圍與設計。** 從乾淨的 a5cbe26 工作副本開始，比對 AI-03 與 OPS-01，規劃 OPS-02 補充未提交檔案的本機還原點。技能程式獨立維護，技術庫收錄作法、限制和驗證依據。
 2. **通用技能與技術卡。** [Teafox Skills 4dfe120](https://github.com/Teafox113/Teafox-Skills/commit/4dfe1207cd52dd364a3993f8a0d90a75f529c80b) 收錄 7 個通用技能，16 項本機測試通過，已核對遠端提交及公開備份程式的 SHA-256。更新 AI-03、新增 OPS-02 與目錄入口。
 3. **同步驗證。** 38 張卡片通過一般與最佳化模式檢查，保留原有 37 個 ID 與路徑。Windows 本機測試通過 7 項，符號連結測試因環境限制跳過。搜尋 version-backup 可找到 OPS-02 與 AI-03。
+4. **公開驗證。** [版本 06605a6](https://github.com/Teafox113/Teafox-Technology-Library/commit/06605a66e36982972b3e0f4cded0ba17076bd198) 已推送，遠端 main 與 GitHub API 提交碼一致。匿名下載 README、AI_CONTEXT、JSON 索引、目錄與 OPS-02，比對本機內容及 SHA-256。已通過 [Linux CI](https://github.com/Teafox113/Teafox-Technology-Library/actions/runs/49195877120)，查核細節見 publication.json。
 
 ## v1.1.1 公開狀態
 

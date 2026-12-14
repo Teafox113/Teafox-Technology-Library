@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "library_version": "1.1.1",
-  "prepared_on": "2026-12-13",
+  "library_version": "1.2.0",
+  "prepared_on": "2026-12-14",
   "timezone": "Asia/Taipei",
   "branch": "main",
   "status": "published_verified",
@@ -10,17 +10,18 @@
   "remote_url": "https://github.com/Teafox113/Teafox-Technology-Library",
   "visibility": "public",
   "original_bundle_commit": "84d871470461efcbb94579fa857507bfd5c5475c",
-  "verified_source_commit": "58e35d3ecaac8bc644946a0fb93ded48a6cd613a",
-  "remote_verified_at": "2026-12-13T02:27:02+08:00",
+  "verified_source_commit": "06605a66e36982972b3e0f4cded0ba17076bd198",
+  "remote_verified_at": "2026-12-14T10:04:49+08:00",
   "verification": {
     "method": "Local HEAD, remote main and GitHub API matched. Anonymous raw GET returned HTTP 200 and byte-identical content.",
     "sha256": {
-      "README.md": "4f58ec0f37a2fc6c8ecfb9ec4f66cc9685ca6fd8a2b19b5807df445d3b723e14",
-      "AI_CONTEXT.md": "9d5aca4fa8f3c0b3f87e5ca4d8a20bd38c3bb8b3bdfdb90039c8802192663fdf",
-      "technology-index.json": "3a8c4b69dc0ad0b2772464c90e8f344828dc0d9edbcdf4cf88debbdd69bd0e41",
-      "CATALOG.md": "65b0a893b31b48004a0f936d8ad0bef4bb083edd5faaf0aed695b8df52843963"
+      "README.md": "1da1c23410b68e39236c3931442b4e0266367889b06c318a87f6851bd5ea360c",
+      "AI_CONTEXT.md": "090c6beb18959fda501fead210822e50a442be2cb79970e324bd2f33d65c63eb",
+      "technology-index.json": "740109ec551660a27f582cd7246c55b9e4b5d6e84190954560c35cf8bf78ef18",
+      "CATALOG.md": "b7839261ea680c6df31cd9965d853fe332b6b62f5fa991ca05220d49a1b1f499",
+      "knowledge/OPS-02.md": "9eca4bce17ce3ee3a47c424e2b3b5cee0d9a95ea1a7c12de9a018ce875784382"
     },
-    "actions_run": "https://github.com/Teafox113/Teafox-Technology-Library/actions/runs/49009966900",
+    "actions_run": "https://github.com/Teafox113/Teafox-Technology-Library/actions/runs/49195877120",
     "ci_tests_passed": 8
   },
   "reason": null,
